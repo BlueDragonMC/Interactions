@@ -167,11 +167,14 @@ private fun wallFanVariant(block: Block): Block? {
 
 // --- Dripstone and sulfur ----------------------------------------------------------------------
 
-/** Pointed dripstone points away from the player's vertical look and connects to its neighbours. */
+/** Pointed dripstone points away from the player's vertical look and connects to its neighbors. */
 class PointedDripstoneRule : SpeleothemPlacementRule(BlockSet.from(Block.POINTED_DRIPSTONE))
 
-/** Sulfur spikes point away from the player's vertical look and connect to their neighbours. */
+/** Sulfur spikes point away from the player's vertical look and connect to their neighbors. */
 class SulfurSpikeRule : SpeleothemPlacementRule(BlockSet.from(Block.SULFUR_SPIKE))
+
+/** Icicles point away from the player's vertical look and connect to their neighbors. */
+class IcicleRule : SpeleothemPlacementRule(BlockSet.from(Block.ICICLE))
 
 /** Sweet berry bushes grow on vegetation-supporting blocks. */
 class SweetBerryBushRule : BushPlacementRule(BlockSet.from(Block.SWEET_BERRY_BUSH))

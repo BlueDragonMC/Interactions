@@ -256,6 +256,65 @@ class PlantRulesTest {
         assertEquals("frustum", instance.getBlock(0, 40, 0).getProperty("thickness"))
     }
 
+    @Test
+    fun `icicle hanging from a block starts its column`(env: Env) {
+        val instance = setupInstance(env, IcicleRule())
+        instance.setBlock(0, 41, 0, Block.STONE)
+
+        val event = firePlace(
+            instance,
+            player(env, instance, pitch = -45f),
+            Block.ICICLE,
+            BlockFace.BOTTOM,
+            BlockVec(0, 40, 0),
+        )
+
+        assertFalse(event.isCancelled)
+        assertEquals("down", event.block.getProperty("vertical_direction"))
+        assertEquals("true", event.block.getProperty("attached"))
+    }
+
+    @Test
+    fun `icicle hanging from another icicle does not start its column`(env: Env) {
+        val instance = setupInstance(env, IcicleRule())
+        instance.setBlock(
+            0, 41, 0,
+            Block.ICICLE
+                .withProperty("vertical_direction", "down")
+                .withProperty("thickness", "tip")
+                .withProperty("attached", "true"),
+        )
+
+        val event = firePlace(
+            instance,
+            player(env, instance, pitch = -45f),
+            Block.ICICLE,
+            BlockFace.BOTTOM,
+            BlockVec(0, 40, 0),
+        )
+
+        assertFalse(event.isCancelled)
+        assertEquals("down", event.block.getProperty("vertical_direction"))
+        assertEquals("false", event.block.getProperty("attached"))
+    }
+
+    @Test
+    fun `icicle is removed when its support disappears`(env: Env) {
+        val instance = setupInstance(env, IcicleRule())
+        instance.setBlock(0, 41, 0, Block.STONE)
+        instance.setBlock(
+            0, 40, 0,
+            Block.ICICLE
+                .withProperty("vertical_direction", "down")
+                .withProperty("thickness", "tip")
+                .withProperty("attached", "true"),
+        )
+
+        instance.setBlock(0, 41, 0, Block.AIR)
+
+        assertEquals(Block.AIR, instance.getBlock(0, 40, 0))
+    }
+
     // --- Sugar cane ----------------------------------------------------------------------------
 
     @Test

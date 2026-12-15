@@ -11,6 +11,7 @@ import net.minestom.testing.Env
 import net.minestom.testing.EnvTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @EnvTest
 class DirectionalPlacementRulesTest {
@@ -36,6 +37,15 @@ class DirectionalPlacementRulesTest {
         val event = firePlace(instance, player(env, instance), Block.BASALT, BlockFace.NORTH, BlockVec(0, 40, 0))
 
         assertEquals(Block.BASALT.withProperty("axis", "z"), event.block)
+    }
+
+    @Test
+    fun `calcite pillars take their axis from the clicked face`(env: Env) {
+        val instance = setupInstance(env, PillarPlacementRule())
+
+        val event = firePlace(instance, player(env, instance), Block.CALCITE_PILLAR, BlockFace.WEST, BlockVec(0, 40, 0))
+
+        assertEquals(Block.CALCITE_PILLAR.withProperty("axis", "x"), event.block)
     }
 
     @Test
@@ -152,6 +162,7 @@ class DirectionalPlacementRulesTest {
     @Test
     fun `amethyst cluster faces the clicked face`(env: Env) {
         val instance = setupInstance(env, AmethystClusterPlacementRule())
+        instance.setBlock(1, 40, 0, Block.STONE)
 
         val event = firePlace(instance, player(env, instance), Block.AMETHYST_CLUSTER, BlockFace.WEST, BlockVec(0, 40, 0))
 
@@ -159,6 +170,71 @@ class DirectionalPlacementRulesTest {
             Block.AMETHYST_CLUSTER.withProperty("facing", "west").withProperty("waterlogged", "false"),
             event.block,
         )
+    }
+
+    @Test
+    fun `amethyst cluster is not placed without support`(env: Env) {
+        val instance = setupInstance(env, AmethystClusterPlacementRule())
+        instance.setBlock(0, 39, 0, Block.AIR)
+
+        val event = firePlace(instance, player(env, instance), Block.AMETHYST_CLUSTER, BlockFace.TOP, BlockVec(0, 40, 0))
+
+        assertTrue(event.isCancelled)
+    }
+
+    @Test
+    fun `amethyst cluster is removed when its support disappears`(env: Env) {
+        val instance = setupInstance(env, AmethystClusterPlacementRule())
+        instance.setBlock(0, 39, 0, Block.STONE)
+        instance.setBlock(0, 40, 0, Block.AMETHYST_CLUSTER.withProperty("facing", "up"))
+
+        instance.setBlock(0, 39, 0, Block.AIR)
+
+        assertEquals(Block.AIR, instance.getBlock(0, 40, 0))
+    }
+
+    @Test
+    fun `ice crystal faces the clicked face and is waterlogged`(env: Env) {
+        val instance = setupInstance(env, IceCrystalRule())
+        instance.setBlock(0, 39, 0, Block.STONE)
+
+        val event = firePlace(instance, player(env, instance), Block.ICE_CRYSTAL, BlockFace.TOP, BlockVec(0, 40, 0))
+
+        assertEquals(
+            Block.ICE_CRYSTAL.withProperty("facing", "up").withProperty("waterlogged", "false"),
+            event.block,
+        )
+    }
+
+    @Test
+    fun `ice crystal is not placed without support`(env: Env) {
+        val instance = setupInstance(env, IceCrystalRule())
+        instance.setBlock(0, 39, 0, Block.AIR)
+
+        val event = firePlace(instance, player(env, instance), Block.ICE_CRYSTAL, BlockFace.TOP, BlockVec(0, 40, 0))
+
+        assertTrue(event.isCancelled)
+    }
+
+    @Test
+    fun `ice crystal is removed when its support disappears`(env: Env) {
+        val instance = setupInstance(env, IceCrystalRule())
+        instance.setBlock(0, 39, 0, Block.STONE)
+        instance.setBlock(0, 40, 0, Block.ICE_CRYSTAL.withProperty("facing", "up"))
+
+        instance.setBlock(0, 39, 0, Block.AIR)
+
+        assertEquals(Block.AIR, instance.getBlock(0, 40, 0))
+    }
+
+    @Test
+    fun `ice crystal cannot be placed on leaves`(env: Env) {
+        val instance = setupInstance(env, IceCrystalRule())
+        instance.setBlock(0, 39, 0, Block.OAK_LEAVES)
+
+        val event = firePlace(instance, player(env, instance), Block.ICE_CRYSTAL, BlockFace.TOP, BlockVec(0, 40, 0))
+
+        assertTrue(event.isCancelled)
     }
 
     @Test

@@ -54,6 +54,7 @@ object RuleCatalog {
         DispenserPlacementRule(),
         ObserverPlacementRule(),
         AmethystClusterPlacementRule(),
+        IceCrystalRule(),
         LightningRodPlacementRule(),
         EndRodPlacementRule(),
 
@@ -99,6 +100,7 @@ object RuleCatalog {
         CoralFanRule(),
         PointedDripstoneRule(),
         SulfurSpikeRule(),
+        IcicleRule(),
         VineRule(),
         MultifaceVeinRule(),
         CocoaRule(),

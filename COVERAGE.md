@@ -7,11 +7,11 @@
 
 | Metric | Count |
 | --- | ---: |
-| Blocks with state | 884 |
-| Ignored (no custom logic needed) | 91 |
-| Covered by a rule | 793 |
+| Blocks with state | 903 |
+| Ignored (no custom logic needed) | 92 |
+| Covered by a rule | 811 |
 | Not yet covered | 0 |
-| **Coverage** | **100%** (793 / 793) |
+| **Coverage** | **100%** (811 / 811) |
 
 ## Unsupported blocks
 
@@ -130,6 +130,10 @@ _None._
 - [x] minecraft:bubble_coral_fan
 - [x] minecraft:bubble_coral_wall_fan
 - [x] minecraft:cactus
+- [x] minecraft:calcite_pillar
+- [x] minecraft:calcite_slab
+- [x] minecraft:calcite_stairs
+- [x] minecraft:calcite_wall
 - [x] minecraft:calibrated_sculk_sensor
 - [x] minecraft:campfire
 - [x] minecraft:candle
@@ -322,6 +326,8 @@ _None._
 - [x] minecraft:horn_coral
 - [x] minecraft:horn_coral_fan
 - [x] minecraft:horn_coral_wall_fan
+- [x] minecraft:ice_crystal
+- [x] minecraft:icicle
 - [x] minecraft:infested_deepslate
 - [x] minecraft:iron_bars
 - [x] minecraft:iron_chain
@@ -474,6 +480,9 @@ _None._
 - [x] minecraft:oxidized_cut_copper_slab
 - [x] minecraft:oxidized_cut_copper_stairs
 - [x] minecraft:oxidized_lightning_rod
+- [x] minecraft:packed_ice_brick_slab
+- [x] minecraft:packed_ice_brick_stairs
+- [x] minecraft:packed_ice_brick_wall
 - [x] minecraft:pale_hanging_moss
 - [x] minecraft:pale_moss_carpet
 - [x] minecraft:pale_oak_button
@@ -524,6 +533,12 @@ _None._
 - [x] minecraft:polished_blackstone_slab
 - [x] minecraft:polished_blackstone_stairs
 - [x] minecraft:polished_blackstone_wall
+- [x] minecraft:polished_calcite_brick_slab
+- [x] minecraft:polished_calcite_brick_stairs
+- [x] minecraft:polished_calcite_brick_wall
+- [x] minecraft:polished_calcite_slab
+- [x] minecraft:polished_calcite_stairs
+- [x] minecraft:polished_calcite_wall
 - [x] minecraft:polished_cinnabar_slab
 - [x] minecraft:polished_cinnabar_stairs
 - [x] minecraft:polished_cinnabar_wall
@@ -631,6 +646,9 @@ _None._
 - [x] minecraft:smooth_sandstone_stairs
 - [x] minecraft:smooth_stone_slab
 - [x] minecraft:snow
+- [x] minecraft:snow_brick_slab
+- [x] minecraft:snow_brick_stairs
+- [x] minecraft:snow_brick_wall
 - [x] minecraft:soul_campfire
 - [x] minecraft:soul_lantern
 - [x] minecraft:soul_wall_torch

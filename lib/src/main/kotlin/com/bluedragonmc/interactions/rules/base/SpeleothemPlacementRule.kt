@@ -26,13 +26,10 @@ abstract class SpeleothemPlacementRule(blocks: BlockSet) : PlacementRule(blocks)
                 return@onPlace
             }
             val thickness = thickness(instance, blockPosition, tipDirection, mergeOpposingTips = !context.isSneaking)
-            block = Waterlogged.apply(
-                block
-                    .withProperty(States.VERTICAL_DIRECTION, tipDirection.name.lowercase())
-                    .withProperty(States.THICKNESS, thickness),
-                instance,
-                blockPosition,
-            )
+            val state = block
+                .withProperty(States.VERTICAL_DIRECTION, tipDirection.name.lowercase())
+                .withProperty(States.THICKNESS, thickness)
+            block = Waterlogged.apply(withAttached(state, instance, blockPosition, tipDirection), instance, blockPosition)
         }
 
         onUpdate {
@@ -43,10 +40,11 @@ abstract class SpeleothemPlacementRule(blocks: BlockSet) : PlacementRule(blocks)
                 return@onUpdate
             }
             val mergeOpposingTips = block.getProperty(States.THICKNESS) == "tip_merge"
-            resultBlock = block.withProperty(
+            val updated = block.withProperty(
                 States.THICKNESS,
                 thickness(instance, blockPosition, tipDirection, mergeOpposingTips),
             )
+            resultBlock = withAttached(updated, instance, blockPosition, tipDirection)
         }
     }
 
@@ -99,6 +97,16 @@ abstract class SpeleothemPlacementRule(blocks: BlockSet) : PlacementRule(blocks)
             return if (isSpeleothemWithDirection(behind, tipDirection)) "middle" else "base"
         }
         return "frustum"
+    }
+
+    /**
+     * Adds the "attached" property for icicles, which is true when the icicle is connected at its base
+     * to another block that isn't an icicle. Other speleothems have no `attached` property, so this is a no-op.
+     */
+    private fun withAttached(state: Block, instance: Instance, position: BlockVec, tipDirection: Direction): Block {
+        if (state.getProperty(States.ATTACHED) == null) return state
+        val behind = instance.getBlockOrAir(position.relative(tipDirection.opposite().blockFace))
+        return state.withProperty(States.ATTACHED, (behind.key() != state.key()).toString())
     }
 
     private fun isSpeleothemWithDirection(block: Block, direction: Direction): Boolean =

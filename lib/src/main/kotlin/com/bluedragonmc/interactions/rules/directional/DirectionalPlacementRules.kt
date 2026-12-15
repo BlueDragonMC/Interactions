@@ -4,6 +4,7 @@ import com.bluedragonmc.interactions.BlockSet
 import com.bluedragonmc.interactions.event.BlockPlacementEvent
 import com.bluedragonmc.interactions.rules.base.AllAxisRule
 import com.bluedragonmc.interactions.rules.base.ClickFacingRule
+import com.bluedragonmc.interactions.rules.base.CrystalClusterPlacementRule
 import com.bluedragonmc.interactions.rules.base.DirectionalPlacementRule
 import com.bluedragonmc.interactions.rules.base.HorizontalFacingRule
 import com.bluedragonmc.interactions.rules.base.NearestFacingRule
@@ -23,6 +24,7 @@ class PillarPlacementRule : AllAxisRule(
         Block.BASALT,
         Block.POLISHED_BASALT,
         Block.BONE_BLOCK,
+        Block.CALCITE_PILLAR,
         Block.DEEPSLATE,
         Block.INFESTED_DEEPSLATE,
         Block.HAY_BLOCK,
@@ -104,8 +106,8 @@ class ObserverPlacementRule : NearestFacingRule(BlockSet.from(Block.OBSERVER), f
 
 // --- Clicked-face facing ----------------------------------------------------------------------
 
-/** Amethyst clusters and buds face the clicked face. */
-class AmethystClusterPlacementRule : ClickFacingRule(
+/** Amethyst clusters and buds face the clicked face and pop off when their support disappears. */
+class AmethystClusterPlacementRule : CrystalClusterPlacementRule(
     BlockSet.from(
         Block.AMETHYST_CLUSTER,
         Block.SMALL_AMETHYST_BUD,
@@ -113,6 +115,9 @@ class AmethystClusterPlacementRule : ClickFacingRule(
         Block.LARGE_AMETHYST_BUD,
     ),
 )
+
+/** Ice crystals face the clicked face and pop off when their support disappears. */
+class IceCrystalRule : CrystalClusterPlacementRule(BlockSet.from(Block.ICE_CRYSTAL))
 
 /** Lightning rods face the clicked face (and carry `waterlogged`). */
 class LightningRodPlacementRule : ClickFacingRule(

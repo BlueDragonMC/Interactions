@@ -60,6 +60,7 @@ private fun instrumentFor(block: Block): String {
         return "basedrum"
     }
     if (isColorVariant(path, "banner") || isColorVariant(path, "wall_banner") || path in BASS_BLOCKS) return "bass"
+    if (path in CHIME_BLOCKS) return "chime"
 
     return when (path) {
         "creeper_head" -> "creeper"
@@ -76,7 +77,6 @@ private fun instrumentFor(block: Block): String {
         "gold_block" -> "bell"
         "hay_block" -> "banjo"
         "iron_block" -> "iron_xylophone"
-        "packed_ice" -> "chime"
         "pumpkin" -> "didgeridoo"
         "soul_sand" -> "cow_bell"
         else -> "harp"
@@ -95,7 +95,8 @@ private val HEAD_INSTRUMENTS = setOf(
 private val BASE_DRUM_BLOCKS = setOf(
     "andesite", "andesite_slab", "andesite_stairs", "andesite_wall", "basalt", "bedrock", "blackstone",
     "blackstone_slab", "blackstone_stairs", "blackstone_wall", "blast_furnace", "brain_coral_block", "brick_slab",
-    "brick_stairs", "brick_wall", "bricks", "bubble_coral_block", "calcite", "chiseled_cinnabar",
+    "brick_stairs", "brick_wall", "bricks", "bubble_coral_block", "calcite", "calcite_pillar",
+    "calcite_slab", "calcite_stairs", "calcite_wall", "chiseled_cinnabar",
     "chiseled_deepslate", "chiseled_nether_bricks", "chiseled_polished_blackstone", "chiseled_quartz_block",
     "chiseled_red_sandstone", "chiseled_resin_bricks", "chiseled_sandstone", "chiseled_stone_bricks",
     "chiseled_sulfur", "chiseled_tuff", "chiseled_tuff_bricks", "cinnabar", "cinnabar_brick_slab",
@@ -127,7 +128,10 @@ private val BASE_DRUM_BLOCKS = setOf(
     "polished_andesite_stairs", "polished_basalt", "polished_blackstone", "polished_blackstone_brick_slab",
     "polished_blackstone_brick_stairs", "polished_blackstone_brick_wall", "polished_blackstone_bricks",
     "polished_blackstone_pressure_plate", "polished_blackstone_slab", "polished_blackstone_stairs",
-    "polished_blackstone_wall", "polished_cinnabar", "polished_cinnabar_slab", "polished_cinnabar_stairs",
+    "polished_blackstone_wall", "polished_calcite", "polished_calcite_brick_slab",
+    "polished_calcite_brick_stairs", "polished_calcite_brick_wall", "polished_calcite_bricks",
+    "polished_calcite_slab", "polished_calcite_stairs", "polished_calcite_wall", "polished_cinnabar",
+    "polished_cinnabar_slab", "polished_cinnabar_stairs",
     "polished_cinnabar_wall", "polished_deepslate", "polished_deepslate_slab", "polished_deepslate_stairs",
     "polished_deepslate_wall", "polished_diorite", "polished_diorite_slab", "polished_diorite_stairs",
     "polished_granite", "polished_granite_slab", "polished_granite_stairs", "polished_sulfur", "polished_sulfur_slab",
@@ -202,6 +206,11 @@ private val HAT_BLOCKS = setOf(
 
 private val SNARE_BLOCKS = setOf(
     "gravel", "heavy_core", "red_sand", "sand", "suspicious_gravel", "suspicious_sand",
+)
+
+private val CHIME_BLOCKS = setOf(
+    "brittle_ice", "chiseled_packed_ice", "ice_crystal", "icicle", "packed_ice",
+    "packed_ice_brick_slab", "packed_ice_brick_stairs", "packed_ice_brick_wall", "packed_ice_bricks",
 )
 
 private val COPPER_INSTRUMENT_BLOCKS = setOf(
