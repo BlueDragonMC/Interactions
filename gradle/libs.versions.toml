@@ -2,9 +2,9 @@
 # @keep Used by the module build scripts for the Java toolchain
 jvm = "25"
 adventure = "5.2.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 minestom = "2026.12.14a-26.4"
-dokka = "2.3.0"
+dokka = "2.3.1"
 
 [libraries]
 minestom = { group = "net.minestom", name = "minestom", version.ref = "minestom" }
